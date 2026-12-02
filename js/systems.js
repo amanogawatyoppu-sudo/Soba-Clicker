@@ -830,11 +830,9 @@ function buildShareCanvas() {
     g.fillText(t('越前そばクリッカー'), 60, 80);
     g.fillStyle = '#c9a26b'; g.font = font(26);
     const stage = SHOP_STAGES[Math.max(0, currentStageIdx)];
-    g.fillText(`${stage ? stage.name : ''}　` + t('転生 {0} 回目', state.prestigeCount), 60, 130);
+    g.fillText(`${stage ? stripEmoji(stage.name) : ''}　` + t('転生 {0} 回目', state.prestigeCount), 60, 130);
 
-    g.font = font(180, 400); g.textAlign = 'center';
-    g.fillText('🍜', 210, 340);
-    g.textAlign = 'left';
+    if (SHARE_BOWL_IMG && SHARE_BOWL_IMG.complete) g.drawImage(SHARE_BOWL_IMG, 90, 220, 240, 240);
 
     const playSec = Math.floor((Date.now() - state.startTime) / 1000);
     const rows = [
@@ -1244,12 +1242,12 @@ function closeModal() {
 // ===================================================================
 // Each stage has its own backdrop, a glow behind the bowl and a row of scenery along the bottom
 const SHOP_STAGES = [
-    { min: 0, name: '🏮 小さなそば屋', bg: 'radial-gradient(circle at center, #2a1800 0%, #1a0f00 100%)', halo: 'rgba(245,200,66,0.18)', scenery: ['🌾', '🏮', '🏠', '🏮', '🌾'] },
-    { min: 1e6, name: '🏘️ 越前の人気店', bg: 'radial-gradient(circle at 50% 40%, #3d2206 0%, #1a0f00 100%)', halo: 'rgba(255,170,60,0.24)', scenery: ['🎏', '🏮', '🏠', '🏯', '🏠', '🏮', '🎏'] },
-    { min: 1e9, name: '🏙️ そばの街', bg: 'radial-gradient(circle at 50% 40%, #243240 0%, #120d08 100%)', halo: 'rgba(120,200,255,0.2)', scenery: ['🏠', '🏢', '🏬', '🏯', '🏢', '🏬', '🏠'] },
-    { min: 1e15, name: '🌍 世界に広がるそば', bg: 'radial-gradient(circle at 50% 40%, #0f2b45 0%, #07121f 100%)', stars: true, halo: 'rgba(80,200,255,0.24)', scenery: ['🗼', '🗽', '🏰', '🕌', '🗿', '🌉'] },
-    { min: 1e21, name: '🌌 宇宙そば時代', bg: 'radial-gradient(circle at 50% 40%, #2a1450 0%, #0a0518 100%)', stars: true, halo: 'rgba(190,120,255,0.26)', scenery: ['🛰️', '🪐', '🌙', '🚀', '⭐', '🛸'] },
-    { min: 1e27, name: '♾️ 概念のそば', bg: 'radial-gradient(circle at 50% 40%, #4a0f3a 0%, #12030e 100%)', stars: true, halo: 'rgba(255,110,200,0.28)', scenery: ['✨', '🌀', '♾️', '💫', '🌀', '✨'] }
+    { min: 0, name: '🏮 小さなそば屋', bg: 'radial-gradient(circle at center, #2a1800 0%, #1a0f00 100%)', halo: 'rgba(245,200,66,0.18)', scenery: ['ine', 'house', 'shop', 'house', 'ine'] },
+    { min: 1e6, name: '🏘️ 越前の人気店', bg: 'radial-gradient(circle at 50% 40%, #3d2206 0%, #1a0f00 100%)', halo: 'rgba(255,170,60,0.24)', scenery: ['koinobori', 'house', 'shop', 'castle', 'house', 'shop', 'koinobori'] },
+    { min: 1e9, name: '🏙️ そばの街', bg: 'radial-gradient(circle at 50% 40%, #243240 0%, #120d08 100%)', halo: 'rgba(120,200,255,0.2)', scenery: ['house', 'building', 'shop', 'castle', 'building', 'factory', 'house'] },
+    { min: 1e15, name: '🌍 世界に広がるそば', bg: 'radial-gradient(circle at 50% 40%, #0f2b45 0%, #07121f 100%)', stars: true, halo: 'rgba(80,200,255,0.24)', scenery: ['tower', 'building', 'castle', 'shrine', 'bridge', 'building'] },
+    { min: 1e21, name: '🌌 宇宙そば時代', bg: 'radial-gradient(circle at 50% 40%, #2a1450 0%, #0a0518 100%)', stars: true, halo: 'rgba(190,120,255,0.26)', scenery: ['satellite', 'planet', 'moon', 'rocket', 'galaxy'] },
+    { min: 1e27, name: '♾️ 概念のそば', bg: 'radial-gradient(circle at 50% 40%, #4a0f3a 0%, #12030e 100%)', stars: true, halo: 'rgba(255,110,200,0.28)', scenery: ['dimension', 'infinity', 'owarinaki', 'infinity', 'dimension'] }
 ];
 SHOP_STAGES.forEach(st => { st.name = t(st.name); });
 let currentStageIdx = -1;
@@ -1267,7 +1265,7 @@ function renderStage() {
     panel.classList.toggle('starry', !!stage.stars);
     document.getElementById('stage-label').textContent = stage.name;
     document.getElementById('stage-scenery').innerHTML = stage.scenery
-        .map((s, i) => `<span style="animation-delay:${(i * 0.37).toFixed(2)}s">${s}</span>`).join('');
+        .map((s, i) => `<span style="animation-delay:${(i * 0.37).toFixed(2)}s">${iconHTML(s)}</span>`).join('');
     if (grew) {
         notify(t('お店が成長した！「{0}」', stage.name), "🎊", true);
         showCelebration('🎊', t('お店が成長した！'), stage.name, 'stage');

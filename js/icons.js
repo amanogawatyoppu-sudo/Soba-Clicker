@@ -207,6 +207,56 @@ const ICON_ART = (() => {
             <path d="M27 33 q1.5 -2 3 0 M34 33 q1.5 -2 3 0" fill="none" ${o(2)}/>
             <path d="M28 39 q4 3 8 0" fill="none" ${o(2)}/>`,
 
+        // ---------- scenery along the bottom of the shop ----------
+        house: `<path d="M6 30 L32 10 L58 30" fill="none" ${o()}/>
+            <path d="M8 30 L32 12 L56 30 v4 H8z" fill="#5a4a5a" ${o()}/>
+            <rect x="12" y="34" width="40" height="24" fill="#c9a26a" ${o()}/>
+            <rect x="18" y="40" width="10" height="9" fill="#ffd27a" ${o(1.8)}/><path d="M23 40 v9 M18 44.5 h10" stroke="${K}" stroke-width="1.4"/>
+            <rect x="34" y="40" width="12" height="18" fill="#8a5a2b" ${o(1.8)}/>
+            <rect x="42" y="14" width="6" height="10" fill="#7a6a7a" ${o(2)}/>`,
+        building: `<rect x="14" y="8" width="30" height="50" fill="#5f7286" ${o()}/>
+            <rect x="40" y="24" width="14" height="34" fill="#4a5a6c" ${o()}/>
+            ${[14, 23, 32, 41].map(y => [19, 27, 35].map(x => `<rect x="${x}" y="${y}" width="5" height="5" fill="${(x + y) % 3 ? '#ffd27a' : '#2a3442'}"/>`).join('')).join('')}
+            ${[30, 38, 46].map(y => `<rect x="44" y="${y}" width="6" height="4" fill="#ffd27a"/>`).join('')}
+            <rect x="24" y="50" width="10" height="8" fill="#2a3442"/>
+            <path d="M29 8 v-5" ${o(2)}/>`,
+        castle: `<path d="M10 58 V48 h44 V58z" fill="#8a8a92" ${o()}/>
+            <path d="M14 48 V38 h36 V48z" fill="#f5f0e6" ${o()}/>
+            <path d="M8 40 q24 -8 48 0 l-4 -6 h-40z" fill="#3d4a5a" ${o()}/>
+            <path d="M18 34 V26 h28 V34z" fill="#f5f0e6" ${o()}/>
+            <path d="M12 28 q20 -8 40 0 l-4 -6 h-32z" fill="#3d4a5a" ${o()}/>
+            <path d="M24 22 V16 h16 V22z" fill="#f5f0e6" ${o()}/>
+            <path d="M18 18 q14 -8 28 0 l-6 -8 h-16z" fill="#3d4a5a" ${o()}/>
+            <path d="M22 9 l-3 -4 M42 9 l3 -4" stroke="#f5c842" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="29" y="40" width="6" height="8" fill="#2b1607"/><rect x="22" y="28" width="4" height="4" fill="#2b1607"/><rect x="38" y="28" width="4" height="4" fill="#2b1607"/>`,
+        tower: `<path d="M32 2 v8" ${o(2.5)}/>
+            <path d="M28 10 h8 l10 48 h-28z" fill="#e0502e" ${o()}/>
+            <path d="M24 30 h16 M21 44 h22" ${o(3)}/><path d="M24 30 h16 M21 44 h22" stroke="#f5f0e6" stroke-width="1.5"/>
+            <path d="M29 14 l8 14 M35 14 l-8 14 M27 32 l12 10 M37 32 l-12 10 M25 46 l14 10 M39 46 l-14 10" stroke="#f5f0e6" stroke-opacity=".6" stroke-width="1.4"/>
+            <rect x="26" y="26" width="12" height="5" fill="#f5f0e6" ${o(1.6)}/>`,
+        bridge: `<path d="M2 50 q8 -4 16 0 t16 0 t16 0 t14 0 V64 H2z" fill="#3f7fc4" ${o(2)}/>
+            <path d="M4 40 q28 -26 56 0" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/>
+            <path d="M4 40 q28 -26 56 0" fill="none" stroke="#d8402a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M4 32 q28 -26 56 0" fill="none" ${o(2.5)}/>
+            ${[12, 22, 32, 42, 52].map(x => `<path d="M${x} ${x === 32 ? 14 : x === 22 || x === 42 ? 18 : 26} v${x === 32 ? 14 : x === 22 || x === 42 ? 12 : 8}" ${o(2.2)}/>`).join('')}
+            <path d="M10 40 v12 M54 40 v12" ${o(3)}/>`,
+        moon: `<circle cx="32" cy="32" r="24" fill="#f5e6a0" ${o()}/>
+            <circle cx="42" cy="26" r="22" fill="#1d1a3a"/>
+            <circle cx="20" cy="38" r="3" fill="#d9c678"/><circle cx="16" cy="26" r="2" fill="#d9c678"/>
+            ${star(50, 46, 3, '#fff')}${star(54, 14, 2, '#fff')}`,
+        rocket: `<path d="M32 4 q14 12 12 34 h-24 q-2 -22 12 -34z" fill="#f0ece2" ${o()}/>
+            <circle cx="32" cy="24" r="5" fill="#5fb0ff" ${o(2)}/>
+            <path d="M20 38 l-8 10 l10 -2z M44 38 l8 10 l-10 -2z" fill="#d8402a" ${o()}/>
+            <path d="M22 38 h20 l-2 6 h-16z" fill="#9aa3ad" ${o(2)}/>
+            <path d="M26 44 q6 14 12 0" fill="#ffb347"/><path d="M29 44 q3 8 6 0" fill="#fff3c0"/>`,
+        planet: `<circle cx="32" cy="32" r="16" fill="#c98a4a" ${o()}/>
+            <path d="M18 26 q14 4 28 0 M17 34 q15 4 30 0" fill="none" stroke="#8a5a2b" stroke-width="2.5"/>
+            <ellipse cx="32" cy="34" rx="28" ry="8" fill="none" stroke="${K}" stroke-width="5" transform="rotate(-14 32 34)"/>
+            <ellipse cx="32" cy="34" rx="28" ry="8" fill="none" stroke="#f0d890" stroke-width="2.5" transform="rotate(-14 32 34)"/>
+            <path d="M16.5 30 a16 16 0 0 0 31 4" fill="#c98a4a" stroke="none" transform="rotate(-14 32 34)" opacity="0"/>
+            <path d="M18 23 A16 16 0 0 1 46 25" fill="none" stroke="#c98a4a" stroke-width="0"/>
+            <path d="M47 24 q-6 -8 -15 -8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>`,
+
         // ---------- upgrade categories ----------
         hashi: `<rect x="12" y="6" width="5" height="54" rx="2.5" fill="#c97a3a" ${o()} transform="rotate(18 14 33)"/>
             <rect x="22" y="6" width="5" height="54" rx="2.5" fill="#c97a3a" ${o()} transform="rotate(30 24 33)"/>
@@ -344,3 +394,118 @@ function iconizeLabel(label) {
     }
     return label;
 }
+
+// ===================================================================
+// No emoji in the game: every emoji that reaches the page is shown as one of the pictures above,
+// or as a round crest (紋) with one kanji, or as a plain character for simple marks (✓, ？).
+// Game data and texts can keep their emoji; the page swaps them as they appear.
+// ===================================================================
+// emoji → picture key
+Object.assign(EMOJI_ICON, {
+    '🥢': 'hashi', '🔪': 'houcho', '🐈': 'neko', '😼': 'neko', '🐱': 'neko', '🤖': 'robot', '🛸': 'satellite',
+    '⏳': 'timemachine', '⌛': 'timemachine', '🌀': 'dimension', '🚂': 'galaxy', '⚛': 'quantum', '🕳': 'blackhole',
+    '💥': 'universe', '💻': 'simulation', '🖥': 'simulation', '💭': 'concept', '♾': 'infinity', '🕰': 'eternity',
+    '🐉': 'ryujin', '🎡': 'rinne', '🌠': 'owarinaki', '🧑‍🍳': 'you', '👨‍🍳': 'you', '👦': 'student', '🏭': 'factory',
+    '🎋': 'festival'
+});
+Object.keys(EMOJI_ICON).forEach(k => { const n = k.replace(/\uFE0F/g, ''); if (n !== k) EMOJI_ICON[n] = EMOJI_ICON[k]; });
+// emoji → plain character (marks that read better as text)
+const EMOJI_TEXT = { '✅': '✓', '❓': '？', '↩': '↺', '➕': '＋', '🟡': '●', '⚪': '○', '🔵': '●', '✔': '✓', '❌': '×', '✖': '×' };
+// emoji → kanji crest: "emoji kanji colour" (colour: r 朱, b 藍, y 金, g 緑, p 紫, k 墨, s 桜)
+const EMOJI_MON = {};
+`✨輝y ⭐星y 🌟光y 💫流y 🏮灯r 🔒錠k 📋帳b ⏱時b ⏰刻r 💾保b 🏠家r 🍲汁r 🔥炎r 🏯城k 🏰城k 🌸桜s 🏆賞y 👆押b
+⚠注y 💧水b 🌊波b 🎐鈴b 😈呪p 📸写k 🧠智p 🌑闇k 🧘禅g ❄雪b ♻巡g 💸売y ⚡速y 🎁贈r 🔔鐘y 🔍探b 🍁紅r 🌍界b
+🏙街b 🌐言b 🎖勲y 🦀蟹r 🎊祝r 🎉祝r 📱携k 📥入b 📤出b 🐟魚b 🛰衛k 🎪宴r 🪞鏡p 🕊鳩g 🎌旗r 😴眠p 🧿護b 🏬店b
+🏺壺r 👑王y 💰富y 🏢社k 🏅章y 👻霊p 🗓暦b 📆日b 🧳旅k 👐手g 🪵木g 🏘町r 🔊音b 🔢数b 📂開b 👁眼p 🌫霞p 🔧工k
+🧬学g 🪐惑p 🦾械k 🕉悟p ♨湯r 🚄新b 🆕新r 🙏祈y 🚀翔b 🚶歩g 🍵茶g 🌅曙r 🛡守b 🍧氷b 🥚卵y 💀骸k 👹鬼r 🍀幸g
+🌪嵐k 💢怒r 🗿石k 🌿草g 🪴鉢g 🌕月y 🌙宵y 🌗半y 🦕竜g 🦖恐g 🍄茸r 🥬菜g 🦐蝦r 🍱弁r 🚗車b 👵婆p 🫨揺p 🥕根r
+🥖棒y 💡閃y 🍳炊k 🪨岩k 📢告r 🎴札r 🔁輪g 🔄転g 📦箱y 🐾足k 🚪扉p 🔬究b 🍶酒b 🏷銘y 🪄魔p 🤲掌g 🏋鍛k 💠晶b
+🧓翁p 👯双r 👥群b ☯陰k 📿珠p 🌧雨b 💤寝p 🤝縁r 🪱虫g 🙌喜y 🪭扇r 💎宝b 🧂塩k 🪚鋸k ⛲泉b 💨風g 💴円y 🪙銭y
+👣跡k 😇天y 👼使y 🖱撃k 💉薬r 🏎疾r 👔勤b 🤑欲y 🔱槍y 🤐黙k 🙈隠k 👺狗r ✊拳r 🏔山b 🔆明y 🖐停k 🎰運y
+🐈‍⬛黒k 🔩鋲k 🛠修k 🎆花r 🗒記k 📗書g 🥉銅r 🥈銀k 🥇金y ⚖衡y 🚫禁r 📈昇g ⚓港b 👓鯖b 🍂葉r 🍥鳴r 🍖肉r
+🔰初g 🪟窓b 🪧看r 🎍松g 🎓卒b 🏗建k 👨‍🦳老k 👩‍💼客b 👧娘r 💦汗b 💜紫p 🩸血r 🙇礼k 🗼塔r 🗽像g 🕌殿y
+🌉橋r 🎵楽p 🌌宙p 🏪店r 🍡団s 🌱芽g 🌾稲y ☁雲b 📊表b ⚙歯k 📅暦r 🥋帯k 🎏鯉b 🍤天y ⛩鳥r 🗾地g ⚔戦k 📛名y
+📜巻y 📖書b 🍜麺r 🧺籠g`.split(/\s+/).forEach(entry => {
+    const chars = [...entry];
+    EMOJI_MON[chars.slice(0, -2).join('').replace(/️/g, '')] = { k: chars[chars.length - 2], c: chars[chars.length - 1] };
+});
+
+const EMOJI_RE = /\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}️?|\p{Emoji_Modifier})*|[\u{1F1E6}-\u{1F1FF}]{2}|[0-9#*]️?⃣/gu;
+const NOT_EMOJI = new Set(['©', '®', '™']);
+
+// The picture / crest / character for one emoji, as HTML
+function emojiHTML(emoji, cls = 'ico') {
+    const key = emoji.replace(/️/g, '');
+    if (EMOJI_TEXT[key]) return EMOJI_TEXT[key];
+    if (EMOJI_ICON[key] && ICON_ART[EMOJI_ICON[key]]) return iconHTML(EMOJI_ICON[key], '', cls);
+    const mon = EMOJI_MON[key];
+    if (mon) return `<span class="mon mon-${mon.c}">${mon.k}</span>`;
+    return `<span class="mon mon-y">◆</span>`; // an emoji nobody has drawn yet still never shows as emoji
+}
+
+// Text without emoji, for places that can only hold text (tab titles, canvas, tooltips in title="")
+function stripEmoji(text) {
+    return text.replace(EMOJI_RE, m => {
+        if (NOT_EMOJI.has(m)) return m;
+        const key = m.replace(/️/g, '');
+        if (EMOJI_TEXT[key]) return EMOJI_TEXT[key];
+        return EMOJI_MON[key] ? EMOJI_MON[key].k : '';
+    }).replace(/^\s+/, '');
+}
+
+const TEXT_ONLY_PARENTS = new Set(['OPTION', 'TITLE', 'TEXTAREA', 'SCRIPT', 'STYLE', 'TEXT', 'TSPAN']);
+const hasEmoji = s => { EMOJI_RE.lastIndex = 0; const m = s.match(EMOJI_RE); return !!m && m.some(x => !NOT_EMOJI.has(x)); };
+
+function replaceEmojiInTextNode(node) {
+    const text = node.nodeValue;
+    if (!text || !hasEmoji(text)) return;
+    const parent = node.parentNode;
+    if (!parent) return;
+    if (TEXT_ONLY_PARENTS.has(parent.nodeName.toUpperCase())) { node.nodeValue = stripEmoji(text); return; }
+    const tmp = document.createElement('span');
+    let html = '', last = 0;
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    for (const m of text.matchAll(EMOJI_RE)) {
+        html += esc(text.slice(last, m.index)) + (NOT_EMOJI.has(m[0]) ? m[0] : emojiHTML(m[0], 'ico ico-inline'));
+        last = m.index + m[0].length;
+    }
+    html += esc(text.slice(last));
+    tmp.innerHTML = html;
+    const frag = document.createDocumentFragment();
+    while (tmp.firstChild) frag.appendChild(tmp.firstChild);
+    parent.replaceChild(frag, node);
+}
+
+const EMOJI_ATTRS = ['title', 'placeholder', 'aria-label', 'alt'];
+function replaceEmojiIn(root) {
+    if (root.nodeType === 3) { replaceEmojiInTextNode(root); return; }
+    if (root.nodeType !== 1) return;
+    EMOJI_ATTRS.forEach(a => { const v = root.getAttribute(a); if (v && hasEmoji(v)) root.setAttribute(a, stripEmoji(v)); });
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    const texts = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (n.nodeType === 3) texts.push(n);
+        else EMOJI_ATTRS.forEach(a => { const v = n.getAttribute(a); if (v && hasEmoji(v)) n.setAttribute(a, stripEmoji(v)); });
+    }
+    texts.forEach(replaceEmojiInTextNode);
+}
+
+(function startEmojiGuard() {
+    if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+    const run = () => {
+        replaceEmojiIn(document.body);
+        new MutationObserver(records => {
+            records.forEach(r => {
+                if (r.type === 'characterData') replaceEmojiInTextNode(r.target);
+                else if (r.type === 'attributes') replaceEmojiIn(r.target.nodeType === 1 ? r.target : r.target.parentNode);
+                else r.addedNodes.forEach(replaceEmojiIn);
+            });
+        }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: EMOJI_ATTRS });
+        if (hasEmoji(document.title)) document.title = stripEmoji(document.title);
+    };
+    // Start once the page is set up: the static page text is translated by matching whole texts, emoji included
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else setTimeout(run, 0);
+})();
+
+// For the share picture (a canvas can't use the guard above)
+const SHARE_BOWL_IMG = typeof Image !== 'undefined' ? Object.assign(new Image(), { src: iconUrl('bowl') }) : null;

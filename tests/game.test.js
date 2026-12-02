@@ -352,7 +352,7 @@ test('English mode leaves no Japanese on screen', async () => {
             while (walker.nextNode()) {
                 const n = walker.currentNode;
                 // the language switch is deliberately labelled in both languages
-                if (jp.test(n.nodeValue) && !n.nodeValue.includes('Language') && n.parentElement && n.parentElement.offsetParent !== null) {
+                if (jp.test(n.nodeValue) && !n.nodeValue.includes('Language') && !(n.parentElement && n.parentElement.classList.contains('mon')) && n.parentElement && n.parentElement.offsetParent !== null) {
                     found.add(`${where}: ${n.nodeValue.trim().slice(0, 60)}`);
                 }
             }
@@ -831,4 +831,32 @@ test('page has search and share information for Google and social sites', async 
     assert.ok(sitemap.includes(`<loc>${meta.canonical}</loc>`), 'sitemap lists the canonical page');
     assert.deepEqual(errors, []);
     await close();
+});
+
+test('no emoji is left on screen in any view, in either language', async () => {
+    for (const lang of ['ja', 'en']) {
+        const { page, errors, close } = await openGame({ width: 1400, height: 900 }, lang);
+        const left = await page.evaluate(async () => {
+            const found = new Set();
+            const re = /\p{Extended_Pictographic}/u;
+            const scan = (where) => {
+                const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                for (let n = w.nextNode(); n; n = w.nextNode()) {
+                    if (re.test(n.nodeValue.replace(/[©®™]/g, ''))) found.add(`${where}: ${n.nodeValue.trim().slice(0, 30)}`);
+                }
+            };
+            const tick = () => new Promise(r => setTimeout(r, 30));
+            state.allTimeSoba = state.totalSoba = 1e15; state.prestigeCount = 2;
+            BUILDINGS.slice(0, 10).forEach(b => { state.buildings[b.id] = 60; });
+            state.achievements = ACHIEVEMENTS.slice(0, 60).map(a => a.id);
+            calculateCps(); render();
+            for (const g of TAB_GROUPS) for (const v of g.views) { switchTab(v.id); render(); await tick(); scan(v.id); }
+            openAscensionScreen(); await tick(); scan('heaven'); closeAscensionScreen();
+            notify('🎉 test', '🍜'); await tick(); scan('notice');
+            return [...found];
+        });
+        assert.deepEqual(left, [], lang);
+        assert.deepEqual(errors, []);
+        await close();
+    }
 });
