@@ -503,7 +503,7 @@ function getBuyItemView(b, bestId) {
     const level = state.buildingLevels[b.id] || 0;
     const qtyLabel = buyAmount === 'max' ? ` (MAX: ${quantity})` : (quantity > 1 ? ` ×${quantity}` : '');
     const payback = getPaybackSec(b, Math.max(1, quantity), cost);
-    const paybackLabel = isFinite(payback) ? `<span class="b-payback">${t('⏱ 回収 {0}', formatDuration(payback * 1000))}</span>` : '';
+    const paybackLabel = isFinite(payback) ? `<span class="b-payback">${t('回収 {0}', formatDuration(payback * 1000))}</span>` : '';
     const unitCps = getBuildingUnitCps(b);
     const rawTotal = Object.values(buildingRawCps).reduce((a, x) => a + x, 0);
     const share = rawTotal > 0 ? (buildingRawCps[b.id] || 0) / rawTotal * 100 : 0;
@@ -511,7 +511,7 @@ function getBuyItemView(b, bestId) {
         className: `building-item ${canBuy ? 'can-buy' : ''}`,
         html: `<div class="b-icon">${buildingIconHTML(b)}</div>
             <div class="b-info">
-                <div class="b-name">${b.name}${level > 0 ? ` <span style="color:var(--accent); font-size:11px">Lv.${level}</span>` : ''}${bestId === b.id ? ` <span class="b-best">${t('⭐おすすめ')}</span>` : ''}</div>
+                <div class="b-name">${b.name}${level > 0 ? ` <span style="color:var(--accent); font-size:11px">Lv.${level}</span>` : ''}${bestId === b.id ? ` <span class="b-best">${t('★おすすめ')}</span>` : ''}</div>
                 <div class="b-cost">${iconHTML('bowl', '🍜', 'ico ico-inline')} ${fmt(cost)}${qtyLabel}${paybackLabel}</div>
             </div>
             <div class="b-count">${owned}</div>`,
